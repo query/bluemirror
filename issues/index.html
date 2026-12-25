@@ -1,0 +1,21 @@
+---
+layout: archives
+section: archives
+title: Issue index
+---
+{%- assign all_issues = site.issues | sort: "date" | reverse -%}
+{%- if all_issues.size > 0 -%}
+<div id="issues">
+{%- for issue in all_issues %}
+<p class="cover">
+<span class="on-the-cover">On the cover:</span>
+<a href="{{ issue.url | relative_url }}">
+<img src="{{ '/assets/covers/thumbs/' | append: issue.cover_work | append: '.jpg' | relative_url }}" alt="" width="350" height="113">
+<span class="caption">{{ issue.number }}: <strong>{{ issue.cover_date }}</strong></span>
+</a>
+</p>
+{%- endfor %}
+</div>
+{%- else -%}
+<p>No issues are available.</p>
+{%- endif -%}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blue Mirror, NCSSM’s journal of art and literature • {{ include.title | default: page.title | strip_html }}</title>
+<link rel="stylesheet" href="{{ '/assets/css/screen.css' | relative_url }}" media="screen">
+{%- if page.rss_head %}
+{% feed_meta %}
+{%- endif %}
+</head>
+
+<body>
+<header id="header">
+<div class="inner">
+<h1><a href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/header.png' | relative_url }}" alt="Blue Mirror: NCSSM’s journal of art and literature" width="253" height="50"></a></h1>
+<nav id="navigation">
+<ul>
+{%- for item in site.data.navigation %}
+<li id="nav-{{ item.id }}"{% if page.section == item.id %} class="current"{% endif %}><a href="{{ item.href | relative_url }}">{{ item.text }}</a></li>
+{%- endfor %}
+</ul>
+</nav>
+</div>
+</header>
+
+{{ include.body | strip }}
+
+<footer id="footer">
+<div class="inner">
+<ul>
+<li id="f-ncssm">
+<cite>Blue Mirror</cite> is a publication of the <a
+href="https://www.ncssm.edu/">North Carolina School of Science and
+Mathematics</a>.
+</li>
+<li id="f-design">
+Site designed by <a href="https://alerante.net/">Roger Que</a>.
+</li>
+<li id="f-valid">
+<a href="https://validator.w3.org/check/referer"><abbr title="Hypertext Markup Language">HTML</abbr></a>,
+<a href="https://jigsaw.w3.org/css-validator/check/referer"><abbr title="Cascading Style Sheets">CSS</abbr></a>,
+<a href="https://www.anybrowser.org/campaign/">any browser</a>.
+</li>
+<li id="f-top">
+<a href="#header">Back to top</a>.
+</li>
+<li id="f-home">
+<a href="{{ '/' | relative_url }}">Home</a>.
+</li>
+</ul>
+</div>
+</footer>
+</body>
+</html>

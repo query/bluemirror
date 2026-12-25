@@ -1,0 +1,68 @@
+{%- assign cover = site.works | where: "slug", page.cover_work | first -%}
+{%- assign issue_key = page.id | remove_first: '/issues/' -%}
+{%- assign issue_works = site.works | where: "issue", issue_key -%}
+{%- assign issue_title = page.number | append: ': ' | append: page.cover_date -%}
+{%- capture body -%}
+<div id="page-header">
+<div class="inner">
+<h2 class="issue">
+<span class="number">{{ page.number }}:</span>
+<span class="date">{{ page.cover_date }}</span>
+</h2>
+</div>
+</div> <!-- #page-header -->
+
+<main id="main">
+<div class="inner">
+{% if cover -%}
+<div class="cover">
+<span class="on-the-cover">On the cover:</span>
+<a href="{{ cover.url | relative_url }}">
+<img src="{{ '/assets/covers/' | append: cover.slug | append: '.jpg' | relative_url }}" alt="" width="740" height="240">
+<span class="caption"><cite>{{ cover.title }}</cite> by {% for author_slug in cover.authors %}{% assign person = site.data.people[author_slug] %}{{ person.first_name }} {{ person.last_name }}{% unless forloop.last %} &amp; {% endunless %}{% endfor %}</span>
+</a>
+</div>
+{%- endif -%}
+{%- if issue_works.size > 0 %}
+
+<div id="works" class="issue-list">
+<h3>Works</h3>
+<div>
+{%- for wtype in site.data.work_types -%}
+{%- assign wtype_slug = wtype[0] -%}
+{%- assign wtype_title = wtype[1] -%}
+{%- assign group_works = issue_works | where: "type", wtype_slug | sort: "slug" -%}
+{%- if group_works.size > 0 %}
+<div class="{{ wtype_slug }}">
+<h4>{{ wtype_title }}</h4>
+<dl>
+{%- for work in group_works %}
+<div>
+<dt><a href="{{ work.url | relative_url }}">{{ work.title }}</a></dt>
+<dd>{% for author_slug in work.authors %}{% assign person = site.data.people[author_slug] %}<a href="{{ '/people/' | relative_url }}#{{ author_slug }}">{{ person.first_name }} {{ person.last_name }}</a>{% unless forloop.last %} &amp; {% endunless %}{% endfor %}</dd>
+</div>
+{%- endfor %}
+</dl>
+</div>
+{%- endif -%}
+{%- endfor %}
+</div>
+</div>
+{%- endif -%}
+{%- assign stripped_notes = content | strip -%}
+{%- if stripped_notes != '' %}
+
+<div id="notes">
+{{ stripped_notes }}
+</div>
+{%- endif %}
+
+<nav class="navbox" aria-label="Issue navigation">
+<div class="prev">{% if page.previous %}« <a href="{{ page.previous.url | relative_url }}">{{ page.previous.number }}: {{ page.previous.cover_date }}</a>{% endif %}</div>
+<div class="info"><a href="{{ '/issues/' | relative_url }}">issue index</a></div>
+<div class="next">{% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.number }}: {{ page.next.cover_date }}</a> »{% endif %}</div>
+</nav>
+</div>
+</main>
+{%- endcapture -%}
+{%- include layout.html title=issue_title body=body -%}

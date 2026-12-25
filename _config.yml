@@ -1,0 +1,50 @@
+title: "Blue Mirror"
+description: "NCSSM’s journal of art and literature"
+lang: en-US
+timezone: America/New_York
+theme: null
+
+kramdown:
+  auto_ids: false
+
+collections:
+  issues:
+    output: true
+    permalink: /issues/:path/
+  works:
+    output: true
+    permalink: /works/:path/
+
+defaults:
+  - scope:
+      path: ""
+      type: issues
+    values:
+      layout: issue
+      section: archives
+  - scope:
+      path: ""
+      type: works
+    values:
+      layout: work
+      section: archives
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /about/news/:slug/
+      section: about
+      rss_head: true
+
+plugins:
+  - jekyll-feed
+
+feed:
+  posts_limit: 5
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor/

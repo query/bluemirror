@@ -1,0 +1,56 @@
+---
+layout: archives
+section: archives
+title: Author index
+---
+{%- if site.data.people.size > 0 -%}
+{%- assign present_letters = '|' -%}
+{%- for pair in site.data.people -%}
+  {%- assign first_ch = pair[1].last_name | slice: 0, 1 | downcase -%}
+  {%- assign token = '|' | append: first_ch | append: '|' -%}
+  {%- unless present_letters contains token -%}
+    {%- assign present_letters = present_letters | append: first_ch | append: '|' -%}
+  {%- endunless -%}
+{%- endfor -%}
+<p class="sorter">
+{%- for nato_pair in site.data.nato %}{% assign letter = nato_pair[0] %}{% assign token = '|' | append: letter | append: '|' %}
+{% if present_letters contains token %}<a href="#people-{{ letter }}">{{ letter | upcase }}</a>{% else %}<span class="empty">{{ letter | upcase }}</span>{% endif %}{% unless forloop.last %} •{% endunless %}
+{%- endfor %}
+</p>
+{%- for nato_pair in site.data.nato -%}
+{%- assign letter = nato_pair[0] -%}
+{%- assign phonetic = nato_pair[1] -%}
+{%- assign token = '|' | append: letter | append: '|' -%}
+{%- if present_letters contains token %}
+
+<div id="people-{{ letter }}" class="issue-list">
+<h3>{{ phonetic | capitalize }}</h3>
+<div>
+{%- for pair in site.data.people -%}
+{%- assign slug = pair[0] -%}
+{%- assign person = pair[1] -%}
+{%- assign first_ch = person.last_name | slice: 0, 1 | downcase -%}
+{%- if first_ch == letter %}
+<div id="{{ slug }}">
+<h4>{{ person.first_name }} {{ person.last_name }}</h4>
+<dl>
+{%- assign p_works = site.works | where_exp: "w", "w.authors contains slug" | sort: "slug" -%}
+{%- for work in p_works -%}
+{%- assign issue_id = '/issues/' | append: work.issue -%}
+{%- assign work_issue = site.issues | where: "id", issue_id | first %}
+<div>
+<dt><a href="{{ work.url | relative_url }}">{{ work.title }}</a></dt>
+<dd><a href="{{ work_issue.url | relative_url }}">{{ work_issue.number }}: {{ work_issue.cover_date }}</a></dd>
+</div>
+{%- endfor %}
+</dl>
+</div>
+{%- endif -%}
+{%- endfor %}
+</div>
+</div>
+{%- endif -%}
+{%- endfor -%}
+{%- else -%}
+<p>No works are available.</p>
+{%- endif -%}

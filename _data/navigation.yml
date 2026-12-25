@@ -1,0 +1,12 @@
+- id: home
+  href: /
+  text: Home
+- id: archives
+  href: /issues/
+  text: Archives
+- id: about
+  href: /about/
+  text: About
+- id: submit
+  href: /submit/
+  text: Submit

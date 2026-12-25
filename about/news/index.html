@@ -1,0 +1,20 @@
+---
+layout: news
+section: about
+title: News
+rss_head: true
+---
+{%- if site.posts.size > 0 -%}
+{%- for news_item in site.posts %}
+{%- unless forloop.first %}
+
+{% endunless %}
+<h3 id="{{ news_item.slug }}">{{ news_item.date | date: "%Y–%m–%d" }}: <a href="{{ '/about/news/' | relative_url }}#{{ news_item.slug }}">{{ news_item.title }}</a></h3>
+
+<div class="news-body">
+{{ news_item.content | strip }}
+</div>
+{%- endfor -%}
+{%- else %}
+<p>No news today. Somehow.</p>
+{%- endif %}

@@ -1,0 +1,14 @@
+---
+layout: page
+---
+{%- assign parts = content | split: '<ul id="markdown-toc">' -%}
+<div id="text">
+{{ parts[0] | strip }}
+</div> <!-- #text -->
+
+<aside id="sidebar">
+<div class="portlet" id="p-contents">
+<h2>Contents</h2>
+<ul>{{ parts[1] | rstrip }}
+</div>
+</aside>

@@ -1,0 +1,72 @@
+{%- assign issue_id = '/issues/' | append: page.issue -%}
+{%- assign work_issue = site.issues | where: "id", issue_id | first -%}
+{%- assign group_works = site.works | where: "issue", page.issue | where: "type", page.type | sort: "slug" -%}
+{%- assign stripped_content = content | strip -%}
+{%- assign work_author_names = '' -%}
+{%- assign work_author_links = '' -%}
+{%- for author_slug in page.authors -%}
+  {%- assign person = site.data.people[author_slug] -%}
+  {%- assign full_name = person.first_name | append: ' ' | append: person.last_name -%}
+  {%- if forloop.first -%}
+    {%- assign work_author_names = full_name -%}
+    {%- capture work_author_links -%}<a href="{{ '/people/' | relative_url }}#{{ author_slug }}">{{ full_name }}</a>{%- endcapture -%}
+  {%- else -%}
+    {%- assign work_author_names = work_author_names | append: ' &amp; ' | append: full_name -%}
+    {%- capture work_author_links -%}{{ work_author_links }} &amp; <a href="{{ '/people/' | relative_url }}#{{ author_slug }}">{{ full_name }}</a>{%- endcapture -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign work_title = page.title | append: ', by ' | append: work_author_names -%}
+{%- capture body -%}
+<div id="page-header">
+<div class="inner">
+<h2>{{ page.title }}</h2>
+<div class="author">by {{ work_author_links }}</div>
+</div>
+</div> <!-- #page-header -->
+
+<main id="main">
+<div class="inner">
+<div id="text">
+{%- if page.type == "art" %}
+<p class="cover">
+<a href="{{ '/assets/art/' | append: page.slug | append: '.jpg' | relative_url }}">
+<img src="{{ '/assets/art/thumbs/' | append: page.slug | append: '.jpg' | relative_url }}" alt="" width="480">
+<span class="caption">View full image</span>
+</a>
+</p>
+{%- endif -%}
+{%- if page.medium %}
+<p>{{ page.medium }}.</p>
+{%- endif -%}
+{%- if stripped_content != '' %}
+<div class="{{ page.type }}">
+{{ stripped_content }}
+</div>
+{%- endif %}
+</div> <!-- #text -->
+
+<aside id="sidebar">
+{%- if group_works.size > 0 %}
+<div class="portlet" id="p-this-issue">
+<h2><a href="{{ work_issue.url | relative_url }}">
+<span class="number">{{ work_issue.number }}</span>:
+<span class="date">{{ work_issue.cover_date }}</span>
+</a></h2>
+<div class="{{ page.type }}">
+<h3>{{ site.data.work_types[page.type] }}</h3>
+<dl>
+{%- for w in group_works %}
+<div>
+<dt><a href="{{ w.url | relative_url }}">{{ w.title }}</a></dt>
+<dd>{% for author_slug in w.authors %}{% assign person = site.data.people[author_slug] %}<a href="{{ '/people/' | relative_url }}#{{ author_slug }}">{{ person.first_name }} {{ person.last_name }}</a>{% unless forloop.last %} &amp; {% endunless %}{% endfor %}</dd>
+</div>
+{%- endfor %}
+</dl>
+</div>
+</div> <!-- #p-this-issue -->
+{%- endif %}
+</aside>
+</div>
+</main>
+{%- endcapture -%}
+{%- include layout.html title=work_title body=body -%}

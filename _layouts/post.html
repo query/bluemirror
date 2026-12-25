@@ -1,0 +1,8 @@
+---
+layout: news
+---
+<h3 id="{{ page.slug }}">{{ page.date | date: "%Y–%m–%d" }}: <a href="{{ '/about/news/' | relative_url }}#{{ page.slug }}">{{ page.title }}</a></h3>
+
+<div class="news-body">
+{{ content | strip }}
+</div>

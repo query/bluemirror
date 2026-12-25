@@ -1,0 +1,76 @@
+---
+layout: default
+section: home
+title: Home
+rss_head: true
+---
+{%- assign latest_issue = site.issues | sort: "date" | last -%}
+{%- assign cover = site.works | where: "slug", latest_issue.cover_work | first -%}
+{%- assign latest_news = site.posts -%}
+<main id="main">
+<div class="inner">
+<div class="cover">
+<span class="on-the-cover">On the cover:</span>
+<a href="{{ cover.url | relative_url }}">
+<img src="{{ '/assets/covers/' | append: cover.slug | append: '.jpg' | relative_url }}" alt="" width="740" height="240">
+<span class="caption"><cite>{{ cover.title }}</cite> by {% for author_slug in cover.authors %}{% assign person = site.data.people[author_slug] %}{{ person.first_name }} {{ person.last_name }}{% unless forloop.last %} &amp; {% endunless %}{% endfor %}</span>
+</a>
+</div>
+
+<div id="main-container">
+<div id="main-blurb">
+<h2><a href="{{ '/about/' | relative_url }}">About <cite>Blue Mirror</cite></a></h2>
+
+<div class="text">
+<p><cite>Blue Mirror</cite> is the student-run art and
+literature magazine of the <a
+href="https://www.ncssm.edu/">North Carolina School of
+Science and Mathematics</a>,
+dedicated to providing a channel for
+the imagination of the <abbr
+title="North Carolina School of Science and Mathematics">NCSSM</abbr>
+community.</p>
+
+<ul>
+<li><a href="{{ '/submit/' | relative_url }}">Submit your work</a></li>
+<li><a href="{{ '/about/' | relative_url }}#getting-involved">Join the staff</a></li>
+</ul>
+</div>
+</div>
+
+<div id="main-issues">
+<h2><a href="{{ '/issues/' | relative_url }}">Published works</a></h2>
+
+<div class="text">
+<div class="latest"><a href="{{ latest_issue.url | relative_url }}">
+<span><strong>Latest issue</strong></span>
+<span>{{ latest_issue.number }}: {{ latest_issue.cover_date }}</span>
+</a></div>
+
+<ul>
+<li>Browse <a href="{{ '/people/' | relative_url }}">creators</a></li>
+<li><a href="{{ '/issues/' | relative_url }}">issues</a></li>
+<li><a href="{{ '/works/' | relative_url }}">titles</a></li>
+</ul>
+</div>
+</div>
+
+<div id="main-news">
+<h2><a href="{{ '/about/news/' | relative_url }}">Latest news</a></h2>
+
+<div class="text">
+<div class="rss"><a href="{{ '/feed.xml' | relative_url }}" title="Subscribe to our Atom feed">
+<abbr title="Really Simple Syndication">RSS</abbr>
+</a></div>
+
+<dl>
+{%- for news_item in latest_news limit: 3 %}
+<dt>{{ news_item.date | date: "%Y–%m–%d" }}</dt>
+<dd><a href="{{ '/about/news/' | relative_url }}#{{ news_item.slug }}">{{ news_item.title }}</a></dd>
+{%- endfor %}
+</dl>
+</div>
+</div>
+</div>
+</div>
+</main>

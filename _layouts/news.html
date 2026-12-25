@@ -1,0 +1,32 @@
+---
+layout: default
+---
+<div id="page-header">
+<div class="inner">
+<h2>News</h2>
+<a href="{{ '/feed.xml' | relative_url }}" class="rss">
+<img src="{{ '/assets/images/feed.png' | relative_url }}" alt="Atom feed" title="View the Atom feed." height="28" width="28">
+</a>
+</div>
+</div> <!-- #page-header -->
+
+<main id="main">
+<div class="inner">
+<div id="text">
+{{ content | strip }}
+</div> <!-- #text -->
+
+<aside id="sidebar">
+{%- if site.posts.size > 0 %}
+<div class="portlet" id="p-contents">
+<h2>Contents</h2>
+<ul>
+{%- for news_item in site.posts %}
+<li><a href="{{ '/about/news/' | relative_url }}#{{ news_item.slug }}">{{ news_item.title }}</a></li>
+{%- endfor %}
+</ul>
+</div>
+{%- endif %}
+</aside>
+</div>
+</main>

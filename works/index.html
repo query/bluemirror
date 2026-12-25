@@ -1,0 +1,36 @@
+---
+layout: archives
+section: archives
+title: Work index
+---
+{%- if site.works.size > 0 -%}
+{%- for wtype in site.data.work_types -%}
+{%- assign wtype_slug = wtype[0] -%}
+{%- assign wtype_title = wtype[1] -%}
+{%- assign group_works = site.works | where: "type", wtype_slug | sort: "slug" -%}
+{%- if group_works.size > 0 %}
+{%- unless forloop.first %}
+
+{% endunless -%}
+<div id="works-{{ wtype_slug }}" class="issue-list">
+<h3>{{ wtype_title }}</h3>
+<div>
+<div class="{{ wtype_slug }}">
+<dl>
+{%- for work in group_works -%}
+{%- assign issue_id = '/issues/' | append: work.issue -%}
+{%- assign work_issue = site.issues | where: "id", issue_id | first %}
+<div>
+<dt><a href="{{ work.url | relative_url }}">{{ work.title }}</a></dt>
+<dd>{% for author_slug in work.authors %}{% assign person = site.data.people[author_slug] %}<a href="{{ '/people/' | relative_url }}#{{ author_slug }}">{{ person.first_name }} {{ person.last_name }}</a>{% unless forloop.last %} &amp; {% endunless %}{% endfor %}, <a href="{{ work_issue.url | relative_url }}">{{ work_issue.number }}: {{ work_issue.cover_date }}</a></dd>
+</div>
+{%- endfor %}
+</dl>
+</div>
+</div>
+</div>
+{%- endif -%}
+{%- endfor -%}
+{%- else -%}
+<p>No works are available.</p>
+{%- endif -%}
